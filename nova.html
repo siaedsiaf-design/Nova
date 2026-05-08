@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nova. — Dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #c0392b;
+    --red-bright: #e74c3c;
+    --gold: #d4a847;
+    --white: #f0ece4;
+    --dim: #9a9080;
+    --bg: #0a0806;
+    --bg2: #110d0a;
+    --bg3: #1a120e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: overlay;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-left {
+    padding: 60px 50px 60px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeInLeft 1s ease both;
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(20%) contrast(1.1);
+    opacity: 0.85;
+  }
+
+  /* Dark vignette over image */
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--bg) 0%, transparent 30%),
+                linear-gradient(to top, var(--bg) 0%, transparent 40%);
+  }
+
+  .name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(64px, 8vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .name span {
+    color: var(--red);
+  }
+
+  .tagline {
+    font-size: 15px;
+    color: var(--dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 56px;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+  }
+
+  .tagline a {
+    color: var(--red-bright);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .section-intro {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 22px;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .services-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .services-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: var(--white);
+    padding: 5px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+    transition: color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .services-list li:hover {
+    color: var(--red-bright);
+    transform: translateX(6px);
+  }
+
+  .services-list li .emoji {
+    font-size: 15px;
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  .services-list li .label {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  /* Why section */
+  .why-section {
+    background: var(--bg2);
+    padding: 80px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-section::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .why-inner {
+    max-width: 700px;
+  }
+
+  .why-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 36px;
+    color: var(--white);
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .why-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 17px;
+    color: var(--white);
+    animation: fadeInUp 0.7s ease both;
+  }
+
+  .why-list li:nth-child(1) { animation-delay: 0.05s; }
+  .why-list li:nth-child(2) { animation-delay: 0.1s; }
+  .why-list li:nth-child(3) { animation-delay: 0.15s; }
+  .why-list li:nth-child(4) { animation-delay: 0.2s; }
+  .why-list li:nth-child(5) { animation-delay: 0.25s; }
+
+  .check {
+    color: #27ae60;
+    font-size: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .why-list li span.hl {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  /* Social footer */
+  .social-section {
+    background: var(--bg3);
+    padding: 60px 70px 80px;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .social-section p {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 32px;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .social-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'Crimson Pro', serif;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+    background: rgba(255,255,255,0.02);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .social-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 0;
+  }
+
+  .social-btn:hover::before { transform: translateX(0); }
+  .social-btn:hover { color: #fff; border-color: var(--red); }
+
+  .social-btn svg, .social-btn span { position: relative; z-index: 1; }
+
+  .social-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .footer-line {
+    margin-top: 60px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 0.1em;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  /* Decorative red bar */
+  .red-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--red);
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vh; }
+    .hero-left { padding: 40px 28px; }
+    .why-section, .social-section { padding: 60px 28px; }
+    .name { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="name">Nova<span>.</span></div>
+    <p class="tagline">trying to <a href="#">build experience and work online</a> 🖥️</p>
+
+    <p class="section-intro">what i can help with:</p>
+    <ul class="services-list">
+      <li><span class="emoji">🎮</span> <span>roblox <span class="label">building/maps</span></span></li>
+      <li><span class="emoji">⚡</span> <span>simple <span class="label">lua scripting</span></span></li>
+      <li><span class="emoji">🎬</span> <span>video editing <span class="label">(tiktok/reels/shorts)</span></span></li>
+      <li><span class="emoji">🖼️</span> <span>thumbnails <span class="label">&amp; simple graphics</span></span></li>
+      <li><span class="emoji">🎙️</span> <span>mic/audio improvement <span class="label">&amp; discord setup</span></span></li>
+      <li><span class="emoji">💻</span> <span>pc <span class="label">optimization/help</span></span></li>
+      <li><span class="emoji">🌍</span> <span>arabic <span class="label">↔ english translation</span></span></li>
+      <li><span class="emoji">⌨️</span> <span>typing / <span class="label">copywriting help</span></span></li>
+      <li><span class="emoji">📱</span> <span>social media <span class="label">post ideas</span></span></li>
+      <li><span class="emoji">🛠️</span> <span>basic <span class="label">tech support</span></span></li>
+      <li><span class="emoji">📁</span> <span>file organizing <span class="label">&amp; simple online tasks</span></span></li>
+      <li><span class="emoji">🎧</span> <span>noise reduction / <span class="label">cleaner voice setup</span></span></li>
+      <li><span class="emoji">🔥</span> <span>creative ideas for <span class="label">games &amp; content</span></span></li>
+      <li><span class="emoji">🖥️</span> <span>stream/<span class="label">obs setup help</span></span></li>
+      <li><span class="emoji">📷</span> <span>simple <span class="label">photo edits</span></span></li>
+      <li><span class="emoji">⚙️</span> <span>helping fix common <span class="label">app or pc problems</span></span></li>
+    </ul>
+  </div>
+
+  <div class="hero-right">
+    <!-- Dark atmospheric city background via CSS -->
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a0f0a 0%,#0d1520 40%,#0a1a14 70%,#12100e 100%);position:relative;overflow:hidden;">
+      <!-- Simulated moody atmosphere -->
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 30%,rgba(180,140,80,0.06) 0%,transparent 60%);"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(10,8,6,0.9),transparent);"></div>
+      <div style="position:absolute;top:0;left:0;width:30%;height:100%;background:linear-gradient(to right,rgba(10,8,6,0.7),transparent);"></div>
+      <!-- Decorative vertical lines suggesting city architecture -->
+      <svg width="100%" height="100%" viewBox="0 0 600 900" style="position:absolute;inset:0;opacity:0.07" preserveAspectRatio="xMidYMid slice">
+        <rect x="80" y="0" width="18" height="600" fill="#c0a060"/>
+        <rect x="130" y="100" width="12" height="700" fill="#c0a060"/>
+        <rect x="300" y="0" width="25" height="500" fill="#c0a060"/>
+        <rect x="400" y="150" width="15" height="750" fill="#c0a060"/>
+        <rect x="480" y="50" width="20" height="650" fill="#c0a060"/>
+        <rect x="550" y="0" width="10" height="900" fill="#c0a060"/>
+      </svg>
+      <!-- Roblox username badge -->
+      <div style="position:absolute;bottom:36px;right:36px;text-align:right;z-index:3">
+        <p style="font-family:'Crimson Pro',serif;font-size:12px;color:rgba(255,255,255,0.3);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px;">Roblox ID</p>
+        <p style="font-family:'Playfair Display',serif;font-size:18px;color:rgba(255,255,255,0.5);letter-spacing:0.05em;">7293276259</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WORK WITH ME -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="red-bar"></div>
+    <h2>why work with me?</h2>
+    <ul class="why-list">
+      <li><span class="check">✔</span> <span>fast replies</span></li>
+      <li><span class="check">✔</span> <span>cheap prices <span class="hl">for now</span></span></li>
+      <li><span class="check">✔</span> <span>i actually <span class="hl">care about the work</span></span></li>
+      <li><span class="check">✔</span> <span>trying to build a <span class="hl">real portfolio</span></span></li>
+      <li><span class="check">✔</span> <span>open to <span class="hl">learning new tasks</span> quickly</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section class="social-section">
+  <p>find me on</p>
+  <div class="social-row">
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@gojo_sukuna05" target="_blank" class="social-btn">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.22 8.22 0 004.82 1.56V6.79a4.85 4.85 0 01-1.05-.1z"/>
+      </svg>
+      <span>@gojo_sukuna05</span>
+    </a>
+
+    <!-- Roblox -->
+    <a href="https://www.roblox.com/users/7293276259/profile" target="_blank" class="social-btn">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5.083 4.012L2 18.988 18.917 22 22 7.024 5.083 4.012zm9.709 10.896l-4.961-1.008 1.008-4.96 4.961 1.007-1.008 4.961z"/>
+      </svg>
+      <span>7293276259</span>
+    </a>
+
+    <!-- Twitter/X -->
+    <a href="https://twitter.com" target="_blank" class="social-btn">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      <span>Twitter / X</span>
+    </a>
+
+    <!-- Reddit -->
+    <a href="https://reddit.com" target="_blank" class="social-btn">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>
+      </svg>
+      <span>Reddit</span>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://facebook.com" target="_blank" class="social-btn">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+      </svg>
+      <span>Facebook</span>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com" target="_blank" class="social-btn">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+      <span>Instagram</span>
+    </a>
+
+  </div>
+
+  <p class="footer-line">© Nova. — built with passion, not permission.</p>
+</section>
+
+</body>
+</html>
